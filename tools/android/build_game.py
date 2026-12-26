@@ -6,7 +6,7 @@ decls.h) doesn't depend on the target, so it's reused. The SDL2 and GL bridges a
 build/android/gen (SDL's arm64 layouts, gl4es's functions); objects go in build/android/obj and are rebuilt when
 their source, a header, the build scripts or the flags changed.
 
-  NOITA_DIR=<GOG install> uv run tools/android/build_game.py [--lto off] [--no-apk]
+  NOITA_DIR=<Steam install> uv run tools/android/build_game.py [--lto off] [--no-apk]
 """
 import argparse
 import multiprocessing as mp
@@ -30,7 +30,7 @@ OUT = ROOT / "build/android"
 GEN = OUT / "gen"
 # The profile of tools/android/pgo_train.sh: heavy scenes run about 10% faster with it, here and on the device. It holds
 # function names and counts only, none of the game's code.
-PGO_RAW, PGO_DATA = "/sdcard/noitadroid/pgo", ROOT / "tools/noitadroid.profdata"
+PGO_RAW, PGO_DATA = "/sdcard/noitadroid-steam/pgo", ROOT / "tools/noitadroid.profdata"
 OBJ = OUT / "obj"
 JNI = OUT / "jniLibs/arm64-v8a"
 HOST_GEN = ROOT / "build/gen_all"
@@ -223,7 +223,7 @@ def main():
     ap.add_argument("--pgo", choices=("gen", "use"), help="gen: writes its profile to PGO_RAW on the device; use: PGO_DATA")
     args = ap.parse_args()
     if not os.environ.get("NOITA_DIR"):
-        sys.exit("set NOITA_DIR to the GOG install (the bridges are generated from noita.exe's imports)")
+        sys.exit("set NOITA_DIR to the Steam install (the bridges are generated from noita.exe's imports)")
     for d in (GEN, OBJ, JNI):
         d.mkdir(parents=True, exist_ok=True)
     t0 = time.time()

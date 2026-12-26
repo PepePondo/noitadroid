@@ -24,7 +24,6 @@ MODULES = {
     "lua51": ("lua51.dll", 0x18200000),        # size 0x5a000
     "fmod": ("fmod.dll", 0x18300000),          # size 0x1bc000
     "fmodstudio": ("fmodstudio.dll", 0x18500000),  # size 0x114000
-    "steam_api": ("steam_api.dll", 0x18700000),
     "SDL2": ("SDL2.dll", 0x19100000),          # size 0xfd000
 }
 

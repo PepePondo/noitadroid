@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 ADB=${ADB:-$(command -v adb || echo /opt/android-sdk/platform-tools/adb)}
-PKG=io.github.zhouwuqi.noitadroid
+PKG=io.github.zhouwuqi.noitadroid.steam
 FILES=/sdcard/Android/data/$PKG/files
 from=1
 [ "${1:-}" = --from ] && from=$2
@@ -28,7 +28,7 @@ if [ "$from" -le 2 ]; then
     echo "== 2. smoke APK"
     "$ADB" install -r build/android/noitadroid-smoke.apk >/dev/null
     "$ADB" shell rm -f "$FILES/smoke.txt"
-    "$ADB" shell am start -W -n $PKG/.NoitaActivity >/dev/null
+    "$ADB" shell am start -W -n $PKG/io.github.zhouwuqi.noitadroid.NoitaActivity >/dev/null
     for _ in $(seq 60); do "$ADB" shell "grep -q 'checks ok' $FILES/smoke.txt 2>/dev/null" && break; sleep 1; done
     "$ADB" shell cat "$FILES/smoke.txt" || "$ADB" logcat -d -s noitadroid SDL AndroidRuntime | tail -30
     "$ADB" shell am force-stop $PKG
@@ -40,9 +40,9 @@ if [ "$from" -le 3 ]; then
     tools/android/push_game.sh
     "$ADB" shell am force-stop $PKG
     "$ADB" logcat -c
-    "$ADB" shell am start -W -n $PKG/.NoitaActivity >/dev/null
+    "$ADB" shell am start -W -n $PKG/io.github.zhouwuqi.noitadroid.NoitaActivity >/dev/null
     sleep 60
     "$ADB" exec-out screencap -p > build/android/device_60s.png && echo "screenshot: build/android/device_60s.png"
-    "$ADB" shell cat /sdcard/noitadroid/noitadroid.log | tail -40
+    "$ADB" shell cat /sdcard/noitadroid-steam/noitadroid.log | tail -40
     "$ADB" logcat -d -s noitadroid DEBUG libc AndroidRuntime | grep -E -i 'fatal|signal|abort|backtrace|crash' | head -20 || true
 fi

@@ -29,13 +29,13 @@ done
 SRC=${1:-${NOITA_SRC:-"$HOME/Applications/Noita Sikarugir.app/Contents/SharedSupport/prefix/drive_c/GOG Games/Noita"}}
 APP=${MINA4MAC_APP:-build/Noita.app}
 
-# The runtime is written against one build of the game (Jan 25 2025, GOG): check the binaries it recompiles.
+# The runtime is written against one build of the game (Jan 25 2025, Steam): check the binaries it recompiles.
 check() {  # check <file> <sha256>
     [ -f "$SRC/$1" ] || { echo "no Noita install at $SRC ($1 missing)"; exit 1; }
     [ "$(shasum -a 256 "$SRC/$1" | cut -d' ' -f1)" = "$2" ] ||
-        { echo "$SRC/$1 is not the supported build (Noita, Build Jan 25 2025, GOG)"; exit 1; }
+        { echo "$SRC/$1 is not the supported build (Noita, Build Jan 25 2025, Steam)"; exit 1; }
 }
-check noita.exe f0f5ffd1c64558663ac7cffaf689f4899732a56494c3530b806bf3357d094363
+check noita.exe 808d2a0ab51ea0b46e9ad2aeb3327a4b0ce3feae04f32ba26326bf585b5779bd
 check msvcp120.dll 87c42ca155473e4e71857d03497c8cbc28fa8ff7f2c8d72e8a1f39b71078f608
 [ -f "$SRC/data/data.wak" ] || { echo "no Noita install at $SRC (data/data.wak missing)"; exit 1; }
 SRC=$(cd "$SRC" && pwd)

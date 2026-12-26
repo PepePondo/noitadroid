@@ -16,8 +16,8 @@ cd "$(dirname "$0")/../.."
 
 ADB=${ADB:-adb}
 command -v "$ADB" >/dev/null || ADB=/opt/android-sdk/platform-tools/adb
-PKG=io.github.zhouwuqi.noitadroid
-HOME_DIR=/sdcard/noitadroid
+PKG=io.github.zhouwuqi.noitadroid.steam
+HOME_DIR=/sdcard/noitadroid-steam
 GAME=$HOME_DIR/Noita
 SAVE=$HOME_DIR/save/AppData/LocalLow/Nolla_Games_Noita
 BACKUP=$HOME_DIR/save00.perfbench-backup
@@ -55,9 +55,9 @@ remove)
     "$ADB" shell am force-stop $PKG
     set_mod 0
     sh_ "sed -i -E 's/mods_sandbox_enabled=\"0\"/mods_sandbox_enabled=\"1\"/' $SAVE/save_shared/config.xml"
-    sh_ "rm -r /sdcard/noitadroid/Noita/mods/perfbench"
+    sh_ "rm -r /sdcard/noitadroid-steam/Noita/mods/perfbench"
     if sh_ "[ -d $BACKUP ]"; then
-        sh_ "rm -r /sdcard/noitadroid/save/AppData/LocalLow/Nolla_Games_Noita/save00 && mv $BACKUP $SAVE/save00"
+        sh_ "rm -r /sdcard/noitadroid-steam/save/AppData/LocalLow/Nolla_Games_Noita/save00 && mv $BACKUP $SAVE/save00"
         echo "save00 restored"
     fi
     echo "removed perfbench" ;;
@@ -69,13 +69,13 @@ run)
     "$ADB" shell am force-stop $PKG
     sleep 1
     # -gamemode 0 keeps the saved world, so every run would start where the last ended: start from a fresh one
-    sh_ "rm -f /sdcard/noitadroid/Noita/perfbench.txt /sdcard/noitadroid/Noita/perfbench_frames.txt"
-    sh_ "rm -rf /sdcard/noitadroid/save/AppData/LocalLow/Nolla_Games_Noita/save00/world /sdcard/noitadroid/save/AppData/LocalLow/Nolla_Games_Noita/save00/player.xml /sdcard/noitadroid/save/AppData/LocalLow/Nolla_Games_Noita/save00/world_state.xml"
+    sh_ "rm -f /sdcard/noitadroid-steam/Noita/perfbench.txt /sdcard/noitadroid-steam/Noita/perfbench_frames.txt"
+    sh_ "rm -rf /sdcard/noitadroid-steam/save/AppData/LocalLow/Nolla_Games_Noita/save00/world /sdcard/noitadroid-steam/save/AppData/LocalLow/Nolla_Games_Noita/save00/player.xml /sdcard/noitadroid-steam/save/AppData/LocalLow/Nolla_Games_Noita/save00/world_state.xml"
     sh_ "echo ${SCENE:-flood} > $GAME/mods/perfbench/scene.txt"
     set_mod 1
     trap '"$ADB" shell am force-stop $PKG; set_mod 0' EXIT
     env="MINA4MAC_FRAMELOG=$GAME/perfbench_frames.txt $*"
-    "$ADB" shell am start -n $PKG/.NoitaActivity --es noitadroid.args "'-no_logo_splashes -gamemode 0'" \
+    "$ADB" shell am start -n $PKG/io.github.zhouwuqi.noitadroid.NoitaActivity --es noitadroid.args "'-no_logo_splashes -gamemode 0'" \
         --es noitadroid.env "'$env'" >/dev/null
     : >"$TMP/samples.txt"
     start=$SECONDS

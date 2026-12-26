@@ -1,6 +1,6 @@
 // Android entry: SDL's activity (android/.../NoitaActivity.java) runs SDL_main from libmain.so, which sets up what
 // the launcher (runtime/main.c, built with -Dmain=noitadroid_main) reads from the environment. Everything lives in
-// shared storage, <home> = /sdcard/noitadroid (the app has all-files access), so a file manager or MTP reaches it,
+// shared storage, <home> = /sdcard/noitadroid-steam (the app has all-files access), so a file manager or MTP reaches it,
 // adb can copy the game there, and saves outlive the app:
 //   NOITA_DIR      <home>/Noita: the game files (tools/android/push_game.sh)
 //   MINA4MAC_DATA  <home>/save: the known folders (saves in AppData/LocalLow/Nolla_Games_Noita)
