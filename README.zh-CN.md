@@ -1,4 +1,6 @@
-# noitadroid
+# noitadroid（Steam 版，PortHub 分支）
+
+> **这是 [zhouwuqi/noitadroid](https://github.com/zhouwuqi/noitadroid) 的分支，用于 Steam 版 Noita（build 17130612）。** GOG 版请用原项目。下面是原项目的说明，写的是 GOG 版；与 Steam 版不同的地方（安装方法、文件夹 `noitadroid-steam`、下载地址）以 [英文说明](README.md) 为准。
 
 **在 Android 上原生运行 Noita。** noitadroid 是 Noita 的 Android 原生移植（Noita 安卓版）：把 Windows 版 Noita 静态重编译成 ARM64，在 Android 掌机和手机上运行，不经过模拟器，也不用 Wine 或 Proton。它基于 [mina4mac](https://github.com/paulstraw/mina4mac)，后者为 Apple Silicon 的 Mac 做了同样的事。
 

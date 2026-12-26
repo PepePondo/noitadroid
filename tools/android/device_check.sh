@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 ADB=${ADB:-$(command -v adb || echo /opt/android-sdk/platform-tools/adb)}
-PKG=io.github.zhouwuqi.noitadroid.steam
+PKG=io.github.zhouwuqi.noitadroid.porthub
 FILES=/sdcard/Android/data/$PKG/files
 from=1
 [ "${1:-}" = --from ] && from=$2

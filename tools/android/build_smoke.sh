@@ -2,7 +2,7 @@
 # Builds the device smoke test APK (tools/android/smoke/smoke.c as libmain.so; no game code) into
 # build/android/noitadroid-smoke.apk. Install it, open "Noita (noitadroid)", and read the result:
 #   adb install -r build/android/noitadroid-smoke.apk
-#   adb shell cat /sdcard/Android/data/io.github.zhouwuqi.noitadroid.steam/files/smoke.txt   (or: adb logcat -s noitadroid)
+#   adb shell cat /sdcard/Android/data/io.github.zhouwuqi.noitadroid.porthub/files/smoke.txt   (or: adb logcat -s noitadroid)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export NOITADROID_TARGET=android

@@ -10,7 +10,7 @@ cd "$(dirname "$0")/../.."
 force=0 src=
 for a in "$@"; do [ "$a" = --force ] && force=1 || src=$a; done
 SRC=${src:-${NOITA_DIR:-.local-deps/noita-gog}}
-PKG=io.github.zhouwuqi.noitadroid.steam
+PKG=io.github.zhouwuqi.noitadroid.porthub
 DST=/sdcard/noitadroid-steam/Noita
 ADB=${ADB:-$(command -v adb || echo /opt/android-sdk/platform-tools/adb)}
 [ -f "$SRC/noita.exe" ] && [ -f "$SRC/data/data.wak" ] || { echo "no Noita install at $SRC"; exit 1; }

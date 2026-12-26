@@ -16,29 +16,13 @@ The three flags in `GameState.java` are data: all three moved by +0x1ee0.
 which is true: there's no Steam client on Android. The game then logs "Init failed" and plays on, as it does on a PC
 without Steam: no achievements, Workshop or overlay. Nothing in the port ever tells the game that the player owns it.
 
-## Whether the player owns it (design, not built)
+## Owning the game
 
-The answer has to come from Steam, before the game starts, and the game never sees it. PortHub can already send it: it
-asks Steam for the account's ownership ticket and puts the result in the Intent that starts a game's app.
+The app has no game in it and downloads none: it builds the game from the player's own `noita.exe`, checks that file's
+SHA-256, and does nothing without it. It doesn't ask Steam who owns the game; Noita itself runs without Steam too.
 
-PortHub's side is only data, in the game's recipe: `steamAppIds: [881100]`, and `launch` with this app's `SetupActivity`
-and `needsSteam: true`. The Intent then has:
+## When Noita is updated
 
-| extra | meaning |
-|---|---|
-| `porthub_steam_app` (int) | the app asked about: must be 881100 |
-| `porthub_steam_app_yes` (PendingIntent) | Steam confirmed it. Never sent; it only proves who made it |
-| `porthub_steam_app_no` (boolean) | Steam said no, or nobody is signed in |
-| neither | Steam couldn't be reached: the last yes counts, while it holds |
-
-This app's side, in `SetupActivity` (the only exported way in):
-
-1. Take a yes only when the PendingIntent's `getCreatorPackage()` is PortHub's and that package has PortHub's signing
-   certificate (`PackageManager.hasSigningCertificate`). `SetupActivity` is exported, so a plain boolean could come from
-   any app.
-2. Keep `881100 <time>` in the app's private preferences. It holds for 30 days, for playing offline. A no deletes it.
-3. Start `NoitaActivity` (not exported) only while a yes holds. Otherwise the first screen says to press Play in PortHub.
-   The restart after a crash or a save import goes through `SetupActivity` too, and uses the kept yes.
-4. Check it before the build on the device as well, so nobody waits 16 minutes for a game that won't start.
-
-As with any check on the player's own device, someone who rebuilds the app can remove it.
+The recompiled code is for one build. For a new one, run `tools/remap.py` on the new `noita.exe`, then redo by hand what it
+reports as not found, the literals in `tools/` and `runtime/`, and the checksums in `device_build.py`. A large update
+also needs a new speed profile (`tools/android/pgo_train.sh`). That's why the workflow doesn't merge upstream by itself.

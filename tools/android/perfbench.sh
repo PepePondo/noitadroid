@@ -16,7 +16,7 @@ cd "$(dirname "$0")/../.."
 
 ADB=${ADB:-adb}
 command -v "$ADB" >/dev/null || ADB=/opt/android-sdk/platform-tools/adb
-PKG=io.github.zhouwuqi.noitadroid.steam
+PKG=io.github.zhouwuqi.noitadroid.porthub
 HOME_DIR=/sdcard/noitadroid-steam
 GAME=$HOME_DIR/Noita
 SAVE=$HOME_DIR/save/AppData/LocalLow/Nolla_Games_Noita
