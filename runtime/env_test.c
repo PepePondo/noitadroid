@@ -14,6 +14,9 @@
 #include <strings.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#ifdef __linux__
+#include <sys/prctl.h>
+#endif
 #include <time.h>
 #include <unistd.h>
 
@@ -573,6 +576,20 @@ static void msvcp120_binding(const char *dll) {
     CHECK("MSVCP120 slots -> exports", bound == 141 && right == 141, 1);
 }
 
+static uint32_t sj_buf, sj_seh;
+static uint32_t sj_crt(CPU *g, const char *name, uint32_t a, uint32_t b) {
+    call(g, "MSVCR120.dll", name, 2, (uint32_t[]){a, b});
+    return g->eax;
+}
+static void setjmp_body(CPU *restrict g) {
+    sj_buf = sj_crt(g, "malloc", 64, 0);
+    sj_seh = rd32(g->fs_base + TEB_EXCEPTION_LIST);
+    g->ebx = g->esi = g->edi = g->ebp = 0xbad, g->esp -= 0x40;
+    if (sj_crt(g, "_setjmp3", sj_buf, 0)) return;
+    wr32(g->fs_base + TEB_EXCEPTION_LIST, 0xbad);
+    sj_crt(g, "longjmp", sj_buf, 1);
+}
+
 int main(int argc, char **argv) {
     if (argc != 3) { fprintf(stderr, "usage: env_test <noita image.bin> <msvcp120.dll>\n"); return 2; }
     rt_init();
@@ -643,10 +660,26 @@ int main(int argc, char **argv) {
           && rd32(rd32(teb2 + TEB_TLS_POINTER)) != block, 1);
     fflush(stdout);
     pid_t pid = fork();
-    if (!pid) { wr32(rd32(teb + TEB_STACK_LIMIT) - 4, 1); _exit(0); }  // overflow into the guard
+    if (!pid) {
+#ifdef __linux__
+        prctl(PR_SET_DUMPABLE, 0);  // no core dump: it would hold the guest's 4 GB (WSL ignores ulimit -c)
+#endif
+        wr32(rd32(teb + TEB_STACK_LIMIT) - 4, 1);  // overflow into the guard
+        _exit(0);
+    }
     int st;
     waitpid(pid, &st, 0);
     CHECK("stack guard faults", WIFSIGNALED(st) && (WTERMSIG(st) == SIGSEGV || WTERMSIG(st) == SIGBUS), 1);
+
+    // longjmp back into a function that called _setjmp3: it returns 0, with its caller's registers.
+    uint32_t sj_esp = c.esp;
+    c.ebx = 0x11, c.esi = 0x22, c.edi = 0x33, c.ebp = 0x44;
+    wr32(c.esp -= 4, 0x1234);  // the return address, which the return pops
+    rt_setjmp_call(&c, setjmp_body);
+    CHECK("longjmp: returns 0", c.eax, 0);
+    CHECK("longjmp: esp", c.esp, sj_esp);
+    CHECK("longjmp: callee-saved registers", c.ebx == 0x11 && c.esi == 0x22 && c.edi == 0x33 && c.ebp == 0x44, 1);
+    CHECK("longjmp: the exception list", rd32(c.fs_base + TEB_EXCEPTION_LIST), sj_seh);
 
     // The heap through the imports, called the way guest code calls them.
     uint32_t m = CRT("malloc", 40);

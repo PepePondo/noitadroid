@@ -126,6 +126,20 @@ class Program:
             self._ordered = ordered_insns(self)[1]
         return a in self._ordered
 
+    def is_setjmp_call(self, a, insn):
+        """A call of _setjmp3 (through its import thunk). The host can't resume a function in the middle, so only the
+        one shape Noita has (libtess2's tessTesselate) is accepted: a nonzero setjmp makes the function return 0."""
+        if insn.mnemonic != "call" or not insn.op_str.startswith("0x"):
+            return False
+        code = self.img.read(int(insn.op_str, 16), 6)
+        if code[:2] != b"\xff\x25" or self.img.imports.get(int.from_bytes(code[2:], "little"), ("", ""))[1] != "_setjmp3":
+            return False
+        # add esp, 8; test eax, eax; je <go on>; xor eax, eax; pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret
+        after = self.img.read(a + insn.size, 17)
+        if after[:6] != b"\x83\xc4\x08\x85\xc0\x74" or after[7:] != b"\x33\xc0\x5f\x5e\x5b\x8b\xe5\x5d\xc3" + after[16:]:
+            raise Unsupported(f"{a:#x}: setjmp in a function that does more than return 0 after a longjmp")
+        return True
+
     def is_noreturn_call(self, a):
         _, m, o = self.insns[a]
         return m == "call" and o in self.noreturn_ops
@@ -1027,12 +1041,18 @@ class FnLifter:
                 text.append("  /* " + ln.split("// ", 1)[1] + " */")
             else:
                 text.append(ln)
-        out.append(f"void F_{self.start:08x}(CPU *restrict c) {{")
+        setjmp = any(self.p.is_setjmp_call(a, decoded[a]) for a in body)
+        if setjmp:  # the wrapper after it is F_: a longjmp back here makes it return 0 (runtime/msvcr120.c)
+            out.append(f"static void S_{self.start:08x}(CPU *restrict c) {{")
+        else:
+            out.append(f"void F_{self.start:08x}(CPU *restrict c) {{")
         out.extend(self.prologue())
         if body[0] != self.start:
             out.append(f"  goto L_{self.start:08x};")
         out.extend(text)
         out.append("}")
+        if setjmp:
+            out.append(f"void F_{self.start:08x}(CPU *restrict c) {{ rt_setjmp_call(c, S_{self.start:08x}); }}")
         return ("\n".join(out), fn_facts) if facts else "\n".join(out)
 
     def prologue(self):

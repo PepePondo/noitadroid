@@ -2,6 +2,7 @@
 #include "msvcr120.h"
 
 #include <pthread.h>
+#include <setjmp.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -47,20 +48,50 @@ HOST(msvcr120, op_delete_array, "??_V@YAXPAX@Z", 0) { heap_free(ARG(0)); }
 HOST(msvcr120, concrt_alloc, "?Alloc@Concurrency@@YAPAXI@Z", 0) { ret_i32(c, op_new(ARG(0))); }
 HOST(msvcr120, concrt_free, "?Free@Concurrency@@YAXPAX@Z", 0) { heap_free(ARG(0)); }
 
-// setjmp/longjmp (libpng/libjpeg-style error paths). _setjmp3(buf, count, ...) fills the MSVC _JUMP_BUFFER
-// (Ebp, Ebx, Edi, Esi, Esp, Eip, Registration, TryLevel, Cookie "VC20") and returns 0. Resuming at the
-// setjmp from a longjmp needs lifter support (the setjmp caller's host frame), so longjmp exits for now.
+// setjmp/longjmp. The game's one setjmp is in libtess2's tessTesselate (0x428a30), which gives up on a shape when it
+// runs out of memory for it: the longjmp makes it return 0, and the game goes on without the shape. The lifter runs
+// such a function through rt_setjmp_call, whose host frame the longjmp comes back to.
+// _setjmp3(buf, count, ...) fills the MSVC _JUMP_BUFFER (Ebp, Ebx, Edi, Esi, Esp, Eip, Registration, TryLevel,
+// Cookie "VC20") and returns 0.
+typedef struct SetjmpFrame { jmp_buf jb; uint32_t buf; struct SetjmpFrame *up; } SetjmpFrame;
+static _Thread_local SetjmpFrame *SETJMP_TOP;
+
+void rt_setjmp_call(CPU *c, void (*body)(CPU *restrict)) {
+    const CPU entry = *c;  // not changed after setjmp, so its value holds after the longjmp
+    const uint32_t seh = rd32(c->fs_base + TEB_EXCEPTION_LIST);
+    SetjmpFrame f = {.up = SETJMP_TOP};
+    SETJMP_TOP = &f;
+    if (!setjmp(f.jb)) {
+        body(c);
+    } else {
+        *c = entry;  // the callee-saved registers, as the function's epilogue would pop them
+        wr32(c->fs_base + TEB_EXCEPTION_LIST, seh);
+        c->eax = 0;
+        c->esp += 4;  // its return address
+    }
+    SETJMP_TOP = f.up;
+}
+
 HOST_CDECL(msvcr120, _setjmp3) {
     uint32_t b = ARG(0);
     uint32_t v[9] = {c->ebp, c->ebx, c->edi, c->esi, argp, rd32(argp - 4), rd32(c->fs_base + TEB_EXCEPTION_LIST),
                      0xffffffff, 0x56433230};
     for (int i = 0; i < 9; i++) wr32(b + 4 * i, v[i]);
+    if (SETJMP_TOP) SETJMP_TOP->buf = b;
     ret_i32(c, 0);
 }
 HOST_CDECL(msvcr120, longjmp) {
-    fprintf(stderr, "longjmp(%#x, %d) called from %#x back to the setjmp at %#x: not supported yet\n", ARG(0),
-            (int)ARG(1), rd32(argp - 4), rd32(ARG(0) + 20));
-    exit(11);
+    static int said;
+    SetjmpFrame *f = SETJMP_TOP;
+    while (f && f->buf != ARG(0)) f = f->up;
+    if (!f) {
+        fprintf(stderr, "longjmp(%#x, %d) called from %#x: no such setjmp (set at %#x)\n", ARG(0), (int)ARG(1),
+                rd32(argp - 4), rd32(ARG(0) + 20));
+        exit(11);
+    }
+    if (!__atomic_exchange_n(&said, 1, __ATOMIC_RELAXED))
+        fprintf(stderr, "[mina4mac] longjmp from %#x: libtess2 gave up on a shape\n", rd32(argp - 4));
+    longjmp(f->jb, 1);
 }
 
 // CRT startup (crtexe.c/crt0dat.c): the command line, the initializer tables and the exit path.
