@@ -21,15 +21,14 @@ import java.util.Properties;
  * writes the game build's facts into it (assets/noitadroid.properties: the sha256 of noita.exe and msvcp120.dll,
  * data.wak's size, FMOD's version).
  *
- * Without the game files, it looks for GOG's offline installer in the usual places (Download, the storage's top,
- * memory cards), which the app can unpack itself.
+ * The game is Steam's, which has no offline installer: the user copies the game folder over. (GOG's installer, which
+ * the app could unpack, holds another build of noita.exe.)
  */
 final class GameCheck {
     enum State { OK, MISSING, WRONG, WAITING, INFO }
 
-    static final String GOG_BUILD = "20250125-1640";
+    static final String STEAM_BUILD = "17130612";
     static final String[] REQUIRED = {"noita.exe", "msvcp120.dll", "data/data.wak"};
-    static final String INSTALLER_PREFIX = "setup_noita_" + GOG_BUILD;
 
     final State access, files, version, sound, nativeCode;
     final File home = home();
@@ -38,8 +37,6 @@ final class GameCheck {
     long wakSize = -1, wakExpected = -1;
     String wrongFile, wrongHash;
     final String fmodVersion;
-    /** GOG's offline installer: when the game files are missing, to install from; when they're there, to delete. */
-    File installer;
     /** FMOD's Android download, when there's no FMOD yet and there is one. */
     File fmodArchive;
     /** When the app builds the game's code on the device: why it has to, or NONE. */
@@ -47,7 +44,7 @@ final class GameCheck {
     final boolean buildsOnDevice;
 
     static File home() {
-        return new File(Environment.getExternalStorageDirectory(), "noitadroid");
+        return new File(Environment.getExternalStorageDirectory(), "noitadroid-steam");
     }
 
     /** The game folder: <home>/Noita, or the one the user chose (a copy on a memory card, say). */
@@ -85,12 +82,10 @@ final class GameCheck {
         wakSize = new File(gameDir, "data/data.wak").length();
         if (!missing.isEmpty()) {
             files = State.MISSING;
-            installer = findInstaller(context);
         } else if (wakExpected >= 0 && wakSize != wakExpected) {
             files = State.WRONG;  // copied in part (or another build)
         } else {
             files = State.OK;
-            if (buildsOnDevice) installer = findInstaller(context);  // done with: it can go
         }
         if (!missing.contains("noita.exe") && !missing.contains("msvcp120.dll")) {
             SharedPreferences cache = context.getSharedPreferences("hashes", Context.MODE_PRIVATE);
@@ -139,35 +134,6 @@ final class GameCheck {
     /** Everything the game needs; sound is optional. */
     boolean ready() {
         return access == State.OK && files == State.OK && version == State.OK && nativeCode == State.OK;
-    }
-
-    /**
-     * GOG's offline installer for this build (setup_noita_20250125-1640_...exe) in Download, at the top of shared
-     * storage or of a memory card, or next to the game folder: the newest when there are several.
-     */
-    static File findInstaller(Context context) {
-        List<File> dirs = new ArrayList<>();
-        File top = Environment.getExternalStorageDirectory();
-        dirs.add(new File(top, Environment.DIRECTORY_DOWNLOADS));
-        dirs.add(top);
-        dirs.add(home());
-        for (File d : context.getExternalFilesDirs(null)) {  // .../<volume>/Android/data/<app>/files
-            if (d == null) continue;
-            File volume = d.getParentFile().getParentFile().getParentFile().getParentFile();
-            if (volume.equals(top)) continue;
-            dirs.add(volume);
-            dirs.add(new File(volume, Environment.DIRECTORY_DOWNLOADS));
-        }
-        File best = null;
-        for (File d : dirs) {
-            File[] found = d.listFiles((dir, name) -> name.startsWith(INSTALLER_PREFIX)
-                    && name.toLowerCase(java.util.Locale.ROOT).endsWith(".exe"));
-            if (found == null) continue;
-            for (File f : found) {
-                if (f.isFile() && (best == null || f.lastModified() > best.lastModified())) best = f;
-            }
-        }
-        return best;
     }
 
     /** noita.exe is 15 MB: its hash is kept for the file's size and time, so later starts don't read it again. */

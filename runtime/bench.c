@@ -17,7 +17,7 @@ __attribute__((noinline)) static GuestFn bsearch_fn(uint32_t a) {
 
 static double now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + t.tv_nsec * 1e-9; }
 
-// Hand-written equivalent of guest 0xdda6b0 (Park-Miller RNG step on a double seed).
+// Hand-written equivalent of guest 0xddcb90 (Park-Miller RNG step on a double seed).
 __attribute__((noinline)) static double rng_native(double *seed) {
     int32_t s = (int32_t)*seed;
     int32_t hi = s / 127773, lo = s % 127773;   // what the compiler's magic-number division computes
@@ -35,7 +35,7 @@ int main(int argc, char **argv) {
     rt_load_image(argv[1], 0x400000);
     const uint32_t SEED = 0x10000000, STACK = 0x08010000;
     CPU c = {0};
-    GuestFn rng = rt_lookup(0xdda6b0);
+    GuestFn rng = rt_lookup(0xddcb90);
     const int N = 50000000;
 
     // Recompiled: call it the way a guest caller would (push return address, ecx = &seed).
@@ -54,8 +54,8 @@ int main(int argc, char **argv) {
     printf("rng recompiled %.2f ns/call, native %.2f ns/call (sum %.6f vs %.6f, seeds %.0f vs %.0f)\n",
            (t1 - t0) / N * 1e9, (t2 - t1) / N * 1e9, acc, acc2, rdf64(SEED), s);
 
-    // Noise function 0xc3ef20 (float-heavy, calls helpers): recompiled cost per call.
-    GuestFn noise = rt_lookup(0xc3ef20);
+    // Noise function 0xc40ff0 (float-heavy, calls helpers): recompiled cost per call.
+    GuestFn noise = rt_lookup(0xc40ff0);
     const uint32_t OBJ = 0x10001000;
     for (int i = 0; i < 64; i++) wrf32(OBJ + 4 * i, 1.5f + i);
     const int M = 5000000;

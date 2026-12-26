@@ -10,7 +10,7 @@
 //                                              (pthread_cpu_number_np; on the M1 Max 0-1 are the E-cores).
 //                                              Only the outermost call per thread is logged.
 //   w <slot> <site> <t0> <t1> <polls> <sleep>  a wait loop polling ConcRT's scheduler id (return address <site>;
-//                                              0x726a5e is the chunk-update barrier): first poll to the return
+//                                              0x72830e is the chunk-update barrier): first poll to the return
 //                                              of its last yield, the number of polls and the µs spent asleep
 //   c <slot> <t0> <t1>                         a condition-variable wait (workers idle in these)
 //   n <slot> <t> <all>                         a condition-variable notify (one or all)

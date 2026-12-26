@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="setup_subtitle">Noita 安卓版：首次启动</string>
-    <string name="setup_intro">这个应用里没有 Noita 本体：它运行的是你自己的那份游戏，也就是 GOG 上的 Windows 版（版本 %1$s），重编译到了 Android 上。右边列出了它还需要什么。全部就绪后，打开应用会直接进入游戏。</string>
+    <string name="setup_intro">这个应用里没有 Noita 本体：它运行的是你自己的那份游戏，也就是 Steam 上的 Windows 版（版本 %1$s），重编译到了 Android 上。右边列出了它还需要什么。全部就绪后，打开应用会直接进入游戏。</string>
     <string name="setup_ready">全部就绪。</string>
     <string name="setup_not_ready">还没准备好：请看标 ✕ 的项。</string>
     <string name="start">开始游戏</string>
@@ -22,8 +22,8 @@
 
     <string name="version_title">游戏版本</string>
     <string name="version_waiting">游戏文件就位后才能检查。</string>
-    <string name="version_wrong">%1$s 不是这个应用对应的版本。需要的是 GOG 上 Windows 版的 Noita，版本 %2$s（2025 年 1 月 25 日）。Steam 版和其他版本都不行。</string>
-    <string name="version_ok">GOG 版 %1$s，与这个应用对应。</string>
+    <string name="version_wrong">%1$s 不是这个应用对应的版本。需要的是 Steam 上 Windows 版的 Noita，版本 %2$s（2025 年 1 月 25 日）。GOG 版和其他版本都不行。</string>
+    <string name="version_ok">Steam 版 %1$s，与这个应用对应。</string>
 
     <string name="sound_title">声音（FMOD）</string>
     <string name="sound_ok">此应用已包含 FMOD %1$s。</string>
@@ -121,7 +121,7 @@
     <string name="setup_building">正在构建游戏代码…</string>
     <string name="files_installer">还没有游戏文件，但找到了 GOG 的安装包：%2$s 里的 %1$s。App 可以把它解包到 %3$s，再从中构建游戏。</string>
     <string name="files_installer_action">从安装包安装</string>
-    <string name="files_missing_all_or_installer">把 GOG 的离线安装包（setup_noita_20250125-1640_….exe）放进「下载」（Download）文件夹；或者把你的 Noita 文件夹（有 noita.exe 的那个）里的所有内容拷到 %1$s。如果放在别处（比如存储卡），可以直接选择安装包或 noita.exe。</string>
+    <string name="files_missing_all_or_installer">把你的 Noita 文件夹（有 noita.exe 的那个）里的所有内容拷到 %1$s。如果放在别处（比如存储卡），可以直接选择 noita.exe。</string>
     <string name="native_title">游戏代码</string>
     <string name="native_ok">已在本机用你的游戏构建好。</string>
     <string name="native_waiting">游戏文件就绪后在本机构建。</string>
@@ -131,14 +131,14 @@
     <string name="native_action">在本机构建</string>
     <string name="build_confirm_title">构建游戏代码？</string>
     <string name="build_confirm">App 会把你的 noita.exe 转换成这台设备能运行的代码，大约 16 分钟。期间处理器满负荷运行，设备会发热，最好取下保护壳。可以切到别的 App，但不要从最近任务里关掉 Noita。构建中断的话，下次会从中断处继续。</string>
-    <string name="build_confirm_installer">App 会先把 GOG 的安装包解包到「内部存储/noitadroid/Noita」（大约 3 分钟，1.7 GB），再把你的 noita.exe 转换成这台设备能运行的代码（大约 16 分钟）。期间处理器满负荷运行，设备会发热，最好取下保护壳。可以切到别的 App，但不要从最近任务里关掉 Noita。中断的话，下次会从中断处继续。</string>
+    <string name="build_confirm_installer">App 会先把 GOG 的安装包解包到「内部存储/noitadroid-steam/Noita」（大约 3 分钟，1.7 GB），再把你的 noita.exe 转换成这台设备能运行的代码（大约 16 分钟）。期间处理器满负荷运行，设备会发热，最好取下保护壳。可以切到别的 App，但不要从最近任务里关掉 Noita。中断的话，下次会从中断处继续。</string>
     <string name="build_confirm_charger">没有接充电器，构建很耗电，最好插上。</string>
     <string name="build_confirm_go">开始构建</string>
     <string name="build_cancel">停止</string>
     <string name="build_cancelled">已停止。已经完成的部分会保留，下次从这里继续。</string>
     <string name="build_progress">%1$s · %2$d%% · %3$d:%4$02d</string>
     <string name="build_done">构建完成，用时 %1$d 分 %2$d 秒。</string>
-    <string name="build_failed">构建失败：%1$s。日志在「内部存储/noitadroid/build.log」。</string>
+    <string name="build_failed">构建失败：%1$s。日志在「内部存储/noitadroid-steam/build.log」。</string>
     <string name="build_channel">构建游戏</string>
     <string name="build_title">正在为这台设备构建 Noita</string>
     <string name="build_stage_prepare">准备中</string>
@@ -158,7 +158,7 @@
     <!-- 用户选择的文件、导入 FMOD、解包后的安装包 -->
     <string name="choose_file">选择文件…</string>
     <string name="pick_no_picker">这台设备没有文件选择器。</string>
-    <string name="pick_unknown">App 用不了 %1$s。请选择 GOG 的安装包（setup_noita_….exe）、游戏文件夹里的 noita.exe，或者 FMOD 的 Android 版压缩包。</string>
+    <string name="pick_unknown">App 用不了 %1$s。请选择游戏文件夹里的 noita.exe，或者 FMOD 的 Android 版压缩包。</string>
     <string name="pick_no_path">App 没法从那里打开 %1$s，请从存储自己的文件夹（内部存储或存储卡）里选择。</string>
     <string name="files_installer_left">GOG 的安装包还在 %1$s（%2$s），游戏已经不需要它了。</string>
     <string name="files_installer_delete">删除安装包</string>

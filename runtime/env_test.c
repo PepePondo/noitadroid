@@ -334,7 +334,7 @@ static int gwstreq(uint32_t w, const char *s) {
 }
 
 // The imports SDL_main uses on the way to its window: known folders, the file system, dynamic loading,
-// system info, virtual memory, threads, RTTI casts, the offline Galaxy stub and GL without a context.
+// system info, virtual memory, threads, RTTI casts, Steam not running and GL without a context.
 static void sdl_main_imports(CPU *cp) {
     CPU c = *cp;
     char tmp[] = "/tmp/mina4mac_envtest.XXXXXX", p[4096], w[4096];
@@ -493,8 +493,8 @@ static void sdl_main_imports(CPU *cp) {
     CHECK("dynamic_cast MI A -> B2 (cross)", CRT("__RTDynamicCast", objc, 0, tda, tdb2, 0), objc + 8);
     CHECK("__RTtypeid via B2 subobject", CRT("__RTtypeid", objc + 8), tdc);
 
-    // Galaxy offline, GL with no context current (a no-op, still popping its stdcall args).
-    CHECK("Galaxy User() = NULL", (call(&c, "Galaxy.dll", "?User@api@galaxy@@YAPAVIUser@12@XZ", 0, NULL), c.eax), 0);
+    // No Steam, GL with no context current (a no-op, still popping its stdcall args).
+    CHECK("SteamAPI_Init() = false", (call(&c, "steam_api.dll", "SteamAPI_Init", 0, NULL), c.eax & 0xff), 0);
     // FMOD bridge over the silent stub backend: handles, user data, version, empty banks, per-path descriptions.
     setenv("MINA4MAC_AUDIO", "stub", 1);
 #define FS(name, ...) (call(&c, "fmodstudio.dll", name, sizeof((uint32_t[]){__VA_ARGS__}) / 4, (uint32_t[]){__VA_ARGS__}), c.eax)

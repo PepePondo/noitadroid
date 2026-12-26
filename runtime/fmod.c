@@ -21,7 +21,7 @@
 // Studio's threads are given host stacks as big as guest threads' (thread.c). Callback parameters the game
 // can read are copied onto the guest stack: timeline markers (with the name), beats and nested beats; the
 // system callback's BANK_UNLOAD bank becomes its handle. Other types get NULL parameters (the game only
-// reads markers and beats, 0x47d0e0).
+// reads markers and beats, 0x47d0c0).
 #include <dlfcn.h>
 #include <limits.h>
 #include <mach-o/dyld.h>

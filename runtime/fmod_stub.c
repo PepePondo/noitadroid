@@ -3,10 +3,10 @@
 // data is what the game reads back:
 //   - Objects are host allocations. The system, core system and master channel group are made once per
 //     create; banks, buses and event descriptions once per path (the game keys maps by description handle).
-//   - getVersion reports 2.01.05: the game rejects anything older (0x47a738).
-//   - Banks hold no events: getEventCount gives 0, so the game skips getEventList (0x47c177).
+//   - getVersion reports 2.01.05: the game rejects anything older (0x47a718).
+//   - Banks hold no events: getEventCount gives 0, so the game skips getEventList (0x47c157).
 //   - getUserProperty gives FMOD_ERR_EVENT_NOTFOUND, which the game treats as "no such property"
-//     (0x47ba60, 0x47bfb4).
+//     (0x47ba40, 0x47bf94).
 //   - An instance never starts or stops, so the game never releases it from its STOPPED callback. Releasing
 //     one destroys it at once, with the DESTROYED callback the bridge needs to retire its handle.
 #include <os/lock.h>

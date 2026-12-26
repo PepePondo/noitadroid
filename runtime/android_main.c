@@ -225,7 +225,7 @@ int SDL_main(int argc, char *argv[]) {
         argv[2] = argv[0];
         argc -= 2, argv += 2;
     }
-    if (!home || !*home) home = "/storage/emulated/0/noitadroid";
+    if (!home || !*home) home = "/storage/emulated/0/noitadroid-steam";
     if (mkdir(home, 0775) && errno != EEXIST)
         __android_log_print(ANDROID_LOG_ERROR, "noitadroid", "mkdir %s: %s", home, strerror(errno));
     char path[1024];
@@ -242,8 +242,8 @@ int SDL_main(int argc, char *argv[]) {
     if (access(path, R_OK)) {
         char msg[1400];
         snprintf(msg, sizeof msg,
-                 "Noita's game files are not readable at\n%s\n(%s)\n\nCopy the folder of your GOG install "
-                 "(Noita 20250125-1640) there; tools/android/push_game.sh does it over adb. The app also needs "
+                 "Noita's game files are not readable at\n%s\n(%s)\n\nCopy the folder of your Steam install "
+                 "(Noita, build 17130612) there; tools/android/push_game.sh does it over adb. The app also needs "
                  "\"All files access\" in Android's settings.",
                  getenv("NOITA_DIR"), strerror(errno));
         return fail(msg);

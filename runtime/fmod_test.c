@@ -4,7 +4,7 @@
 // thunks the way the game does (its init sequence, with no-sound output), loads every bank of the game in
 // build/game/data/audio/Desktop, and plays events with "recompiled" guest callbacks below, which run on
 // FMOD's Studio thread with their own guest thread, get marker/beat parameters in guest memory, and release
-// their instance from STOPPED as the game's callback 0x47d0e0 does.
+// their instance from STOPPED as the game's callback 0x47d0c0 does.
 #include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -60,7 +60,7 @@ static void F_syscb(CPU *c) {
     c->eax = 0;
     c->esp += 4 + 16;
 }
-// FMOD_RESULT event_callback(type, event, parameters), like the game's 0x47d0e0.
+// FMOD_RESULT event_callback(type, event, parameters), like the game's 0x47d0c0.
 static void F_evcb(CPU *c) {
     uint32_t type = rd32(c->esp + 4), ev = rd32(c->esp + 8), p = rd32(c->esp + 12);
     EV_CALLS++;
@@ -122,7 +122,7 @@ int main(void) {
     FC(c, "?getMasterChannelGroup@System@FMOD@@QAG?AW4FMOD_RESULT@@PAPAVChannelGroup@2@@Z", core, out);
     CHECK("master channel group setVolume", FC(c, "?setVolume@ChannelControl@FMOD@@QAG?AW4FMOD_RESULT@@M@Z", rd32(out), 0x3f000000), 0);
 
-    // Every bank of the game, and every event in them (as 0x47c177 lists them).
+    // Every bank of the game, and every event in them (as 0x47c157 lists them).
     DIR *d = opendir("build/game/data/audio/Desktop");
     CHECK("game banks present (tools/setup_game.sh)", d != NULL, 1);
     if (!d) return 1;

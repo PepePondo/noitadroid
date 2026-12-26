@@ -57,7 +57,7 @@ them. Every LuaJIT object lives in the guest heap, so the pointers the guest see
 | `kernel32_file.c` | KERNEL32 file system: FindFirst/NextFileW, file attributes, create/delete/move/copy |
 | `thread.c` | guest threads: `_beginthreadex`/`_endthreadex`, Wait/GetExitCode/ResumeThread on thread handles |
 | `shlwapi.c`, `shell32.c` | SHLWAPI (PathAppendW); SHELL32 known folders, directory creation and ShellExecuteA (URLs and folders go to macOS `open`), ole32 CoTaskMemFree |
-| `galaxy.c` | GOG Galaxy stubbed offline: the interface accessors return NULL, which the game checks |
+| `steam_api.c` | Steam, not running: SteamAPI_Init says so, and the game goes on without it |
 | `wininet.c` | WININET offline: `InternetOpenA` fails (ERROR_INTERNET_NAME_NOT_RESOLVED), and so does the rest |
 | `ws2_32.c` | WS2_32 offline: `WSAStartup` fails (WSASYSNOTREADY), the rest fail with WSANOTINITIALISED |
 | `user32.c` | USER32/COMDLG32: `GetActiveWindow` is NULL, `GetOpenFileNameA` is cancelled |

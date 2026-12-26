@@ -3,9 +3,9 @@
 Locked: hammer recompiled lock xadd / xchg / lock cmpxchg / lock cmpxchg8b from several host threads
 and check no update is lost. Ordering (tools/memorder.py): real game instructions lifted twice, with
 x86 ordering (acquire/release, `_ord`) and without (`_plain`):
-  - the job wait `mov eax, [edi+0x1c]` (0x726a51) in a message-passing test against a lock xadd,
-  - a spinlock released with a lifted plain store `mov [esi+0x18], 0` (0x84a1bb),
-  - the spin-wait loop at 0x84aba0, which clang hoists into `b .` when lifted plain.
+  - the job wait `mov eax, [edi+0x1c]` (0x728301) in a message-passing test against a lock xadd,
+  - a spinlock released with a lifted plain store `mov [esi+0x18], 0` (0x84c37b),
+  - the spin-wait loop at 0x84cd60, which clang hoists into `b .` when lifted plain.
 
 Each test function is a run of real instructions from noita.exe followed by `ret`, lifted by FnLifter.
 
@@ -23,15 +23,15 @@ from pe import build_dir  # noqa: E402
 BUILD = ROOT / "build"
 # name -> instruction run (first, last) in noita.exe; runtime/atomic_test.c relies on these operand registers.
 INSNS = {
-    "xadd": (0x92fcf1, 0x92fcf1),       # lock xadd dword ptr [ecx], eax
-    "xchg": (0x84a0ef, 0x84a0ef),       # xchg dword ptr [eax], esi
-    "cmpxchg": (0xdfadee, 0xdfadee),    # lock cmpxchg dword ptr [esi], ecx
-    "cmpxchg8b": (0x84a1f5, 0x84a1f5),  # lock cmpxchg8b qword ptr [esi]
+    "xadd": (0x931d41, 0x931d41),       # lock xadd dword ptr [ecx], eax
+    "xchg": (0x84c2af, 0x84c2af),       # xchg dword ptr [eax], esi
+    "cmpxchg": (0xdfd2ce, 0xdfd2ce),    # lock cmpxchg dword ptr [esi], ecx
+    "cmpxchg8b": (0x84c3b5, 0x84c3b5),  # lock cmpxchg8b qword ptr [esi]
 }
 ORDERED = {
-    "poll": (0x726a51, 0x726a51),    # mov eax, dword ptr [edi + 0x1c]    (job pending count)
-    "unlock": (0x84a1bb, 0x84a1bb),  # mov dword ptr [esi + 0x18], 0
-    "spin": (0x84aba0, 0x84aba8),    # mov eax, [0x12056d0]; cmp eax, 2; jne 0x84aba0
+    "poll": (0x728301, 0x728301),    # mov eax, dword ptr [edi + 0x1c]    (job pending count)
+    "unlock": (0x84c37b, 0x84c37b),  # mov dword ptr [esi + 0x18], 0
+    "spin": (0x84cd60, 0x84cd68),    # mov eax, [0x12075b0]; cmp eax, 2; jne 0x84cd60
 }
 
 

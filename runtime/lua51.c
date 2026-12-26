@@ -15,7 +15,7 @@
 //     and lua_pcall does the same when it returns an error. Guest C++ destructors in abandoned frames don't
 //     run; LuaJIT on Windows would run them.
 //   - Mod sandbox: the game disables LuaJIT's io/os/package/debug/ffi libraries by overwriting their
-//     functions with `mov dword ptr [0], 0` (0x7ee720), which lands on the thunks. A library counts as
+//     functions with `mov dword ptr [0], 0` (0x7effd0), which lands on the thunks. A library counts as
 //     patched while its luaopen_* thunk holds those bytes (the game patches and restores them all together).
 //     Opening a patched library, or calling any C function of an opened one (wrapped by sandbox_wrap) while
 //     it is patched, aborts like the original's access violation would.

@@ -136,15 +136,7 @@ public class SetupActivity extends Activity implements NativeBuild.Listener {
             case WRONG: files = getString(R.string.files_incomplete, Formatter.formatFileSize(this, check.wakSize),
                     Formatter.formatFileSize(this, check.wakExpected)); break;
             case MISSING:
-                if (check.installer != null && check.buildsOnDevice) {
-                    File installer = check.installer;
-                    files = getString(R.string.files_installer, installer.getName(), installer.getParent(),
-                            check.gameDir.getPath());
-                    if (!busy) {
-                        filesAction = R.string.files_installer_action;
-                        onFiles = v -> confirmBuild(installer);
-                    }
-                } else if (check.missing.size() == GameCheck.REQUIRED.length) {
+                if (check.missing.size() == GameCheck.REQUIRED.length) {
                     files = getString(check.buildsOnDevice ? R.string.files_missing_all_or_installer
                             : R.string.files_missing_all, check.gameDir.getPath());
                 } else {
@@ -158,20 +150,13 @@ public class SetupActivity extends Activity implements NativeBuild.Listener {
                 break;
             default:
                 files = getString(R.string.files_ok, check.gameDir.getPath());
-                if (check.installer != null && !busy) {  // unpacked: GOG's installer can go
-                    File installer = check.installer;
-                    files += " " + getString(R.string.files_installer_left, installer.getParent(),
-                            Formatter.formatFileSize(this, installer.length()));
-                    filesAction = R.string.files_installer_delete;
-                    onFiles = v -> confirmDelete(installer);
-                }
         }
         Button filesButton = row(check.files, R.string.files_title, files, filesAction, onFiles, null);
         if (first == null && check.files != GameCheck.State.OK) first = filesButton;  // not "delete the installer"
 
         row(check.version, R.string.version_title, check.version == GameCheck.State.WRONG
-                ? getString(R.string.version_wrong, check.wrongFile, GameCheck.GOG_BUILD)
-                : check.version == GameCheck.State.OK ? getString(R.string.version_ok, GameCheck.GOG_BUILD)
+                ? getString(R.string.version_wrong, check.wrongFile, GameCheck.STEAM_BUILD)
+                : check.version == GameCheck.State.OK ? getString(R.string.version_ok, GameCheck.STEAM_BUILD)
                 : getString(R.string.version_waiting), 0, null, null);
 
         if (check.buildsOnDevice) {
@@ -304,17 +289,14 @@ public class SetupActivity extends Activity implements NativeBuild.Listener {
             importFmod(uri, name);
             return;
         }
-        boolean installer = name.startsWith(GameCheck.INSTALLER_PREFIX) && name.toLowerCase(java.util.Locale.ROOT).endsWith(".exe");
         boolean exe = name.equalsIgnoreCase("noita.exe");
-        if (!installer && !exe) {
+        if (!exe) {
             message(getString(R.string.pick_unknown, name), BAD);
             return;
         }
         File f = pathOf(uri, name);  // both need a path: innoextract and the game read files, not streams
         if (f == null || !f.isFile()) {
             message(getString(R.string.pick_no_path, name), BAD);
-        } else if (installer) {
-            confirmBuild(f);
         } else {
             File dir = f.getParentFile();
             GameCheck.setGameDir(this, dir.equals(new File(GameCheck.home(), "Noita")) ? null : dir);
@@ -446,7 +428,7 @@ public class SetupActivity extends Activity implements NativeBuild.Listener {
         left.addView(top, Ui.full(0, 0, 0, 0));
         left.addView(Ui.text(this, "noitadroid", 28, ACCENT, true), Ui.wrap(0, dp(8), 0, 0));
         left.addView(Ui.text(this, getString(R.string.setup_subtitle), 15, TEXT, false));
-        left.addView(Ui.text(this, getString(R.string.setup_intro, GameCheck.GOG_BUILD), 13, DIM, false),
+        left.addView(Ui.text(this, getString(R.string.setup_intro, GameCheck.STEAM_BUILD), 13, DIM, false),
                 Ui.wrap(0, dp(12), 0, 0));
         status = Ui.text(this, "", 14, TEXT, true);
         left.addView(status, Ui.wrap(0, dp(12), 0, 0));

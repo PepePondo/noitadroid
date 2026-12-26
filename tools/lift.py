@@ -1053,7 +1053,7 @@ class FnLifter:
         the local may differ from c->r) at each store marker; after a reload every register equals c->r again,
         including the ones a callee summary lets us skip (the store before the call made c->r equal, and the callee
         returns it unchanged). XMM locals get the same dirty stores, but every call reloads all of them: MSVC treats
-        XMM as volatile, and LTCG conventions pass values in any of them (0x87ae40 keeps xmm5-7 across its calls)."""
+        XMM as volatile, and LTCG conventions pass values in any of them (0x87d010 keeps xmm5-7 across its calls)."""
         import regsum
         mode = mode or self.p.sync_mode  # "full" needs no ranges/succs: tools that lift_insn loose instructions use it
         dirty_at = {}

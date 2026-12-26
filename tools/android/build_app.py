@@ -35,7 +35,7 @@ OUT = ROOT / "build/android-app"
 JNI = OUT / "jniLibs/arm64-v8a"
 ASSETS = OUT / "assets"
 TOOLCHAIN = target.DEPS / "toolchain"
-DATA_WAK_SIZE = 42467033  # GOG 20250125-1640's data/data.wak: a smaller one is a copy still going on, or broken off
+DATA_WAK_SIZE = 42467033  # Steam build 17130612's data/data.wak (GOG 20250125-1640's too): a smaller one is a copy still going on, or broken off
 
 KIT_TRACKED = ("tools/*.py", "tools/*.txt", "tools/*.profdata", "tools/android/build_game.py", "tools/android/device_build.py",
                "runtime/**", "third_party/khronos/**")

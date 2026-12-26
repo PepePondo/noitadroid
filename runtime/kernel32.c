@@ -276,7 +276,7 @@ enum { HLE_MODULES_LO = 0xE0000000u, ERROR_MOD_NOT_FOUND = 126, ERROR_PROC_NOT_F
 static const char *const HLE_DLLS[] = {
     "kernel32.dll", "user32.dll", "gdi32.dll", "opengl32.dll", "shell32.dll", "shlwapi.dll", "ole32.dll",
     "winmm.dll", "wininet.dll", "ws2_32.dll", "comdlg32.dll", "msvcr120.dll",
-    "SDL2.dll", "lua51.dll", "fmod.dll", "fmodstudio.dll", "Galaxy.dll",
+    "SDL2.dll", "lua51.dll", "fmod.dll", "fmodstudio.dll", "steam_api.dll",
 };
 enum { NHLE_DLLS = sizeof HLE_DLLS / sizeof *HLE_DLLS };
 
@@ -388,7 +388,7 @@ HOST_STDCALL(kernel32, MultiByteToWideChar, 24) {
     ret_i32(c, units);
 }
 
-// CreateProcessW: the game only starts processes to relaunch itself (after shutting down GOG Galaxy) and in dev tools
+// CreateProcessW: the game only starts processes to relaunch itself (after shutting down Steam) and in dev tools
 // (ImageMagick). On Android the relaunch is the app's own restart, with the command's arguments: the "Restore" after a
 // crash needs it, and all the game does after it is exit. Otherwise it fails as if the program were missing.
 #ifdef __ANDROID__

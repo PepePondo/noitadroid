@@ -20,11 +20,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from lift import Program  # noqa: E402
 
-SANDBOX_FN = (0x7ee720, 0x7eee5c)  # void sandbox(bool patch) (cl): the function's address range
+SANDBOX_FN = (0x7effd0, 0x7f070c)  # void sandbox(bool patch) (cl): the function's address range
 PATCH = bytes.fromhex("c70500000000" "00000000")  # stored at [ebp-0x210] by SANDBOX_FN
-STATE_CTOR = 0x7ed880  # LuaState::init: luaL_newstate, then luaL_openlibs or the LIBS table
-LIBS = 0xffa080  # {const char *name, lua_CFunction open} pairs, NULL-terminated
-REMOVED_GLOBALS = 0x11a0aa0  # NULL-terminated list of global names set to nil
+STATE_CTOR = 0x7ef130  # LuaState::init: luaL_newstate, then luaL_openlibs or the LIBS table
+LIBS = 0xffd5d0  # {const char *name, lua_CFunction open} pairs, NULL-terminated
+REMOVED_GLOBALS = 0x11a2aa0  # NULL-terminated list of global names set to nil
 PSEUDO = {0xffffd8f0: "LUA_REGISTRYINDEX", 0xffffd8ef: "LUA_ENVIRONINDEX", 0xffffd8ee: "LUA_GLOBALSINDEX"}
 
 

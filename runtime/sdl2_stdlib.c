@@ -1,4 +1,4 @@
-// SDL2 imports implemented natively (HLE): the C-library-style helpers SDL2main's WinMain (0xdfb400,
+// SDL2 imports implemented natively (HLE): the C-library-style helpers SDL2main's WinMain (0xdfd8e0,
 // statically linked into noita.exe) uses to build SDL_main's argv, and SDL_SetMainReady. These never touch
 // host SDL: SDL_malloc/SDL_free are the guest heap, and SDL wchar_t is Windows' 16-bit WCHAR.
 #include <stdio.h>
@@ -9,7 +9,7 @@
 #include "hle.h"
 #include "host.h"
 
-enum { SDL_MAIN = 0x80b6f0 };
+enum { SDL_MAIN = 0x80cfa0 };
 
 HOST_CDECL(SDL2, SDL_malloc) { ret_i32(c, heap_alloc(ARG(0) ? ARG(0) : 1)); }  // SDL_malloc(0) is non-NULL
 HOST_CDECL(SDL2, SDL_free) { heap_free(ARG(0)); }
@@ -39,7 +39,7 @@ HOST_CDECL(SDL2, SDL_iconv_string) {
     ret_i32(c, guest_strdup(buf));
 }
 
-// WinMain calls this just before SDL_main(argc, argv) (0xdfb524), so it marks SDL_main's entry in the
+// WinMain calls this just before SDL_main(argc, argv) (0xdfda04), so it marks SDL_main's entry in the
 // trace. argc and argv are in ebx and edi there (the lifted code syncs registers to c around calls).
 HOST_CDECL(SDL2, SDL_SetMainReady) {
     if (!rt_trace) return;

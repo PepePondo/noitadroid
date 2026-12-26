@@ -12,11 +12,11 @@ code; instead we find them by the patterns around them:
           job counters): all of its instructions, since its plain accesses are the other half of
           the protocol (e.g. an unlock with `mov`).
   yield   a loop that calls a yield/sleep import, directly or through a register: a spin-wait (e.g.
-          the job wait at 0x726a51, `while (job->pending > 0) _Thrd_yield();`). The loop's
+          the job wait at 0x728301, `while (job->pending > 0) _Thrd_yield();`). The loop's
           instructions; its polled load needs acquire.
   spin    a loop with no stores, no calls and no register carried between iterations that loads a
           non-stack address. Every iteration is the same, so only another thread can end it; clang
-          hoists the plain load and compiles it to `b .` (0x84aba0 did). The loop's instructions.
+          hoists the plain load and compiles it to `b .` (0x84cd60 did). The loop's instructions.
   global  a load or store of a global that some locked instruction also operates on.
 
 The lifter gives these instructions acquire loads and release stores for their non-stack integer

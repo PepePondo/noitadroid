@@ -35,9 +35,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
-# The game build the recompiled code is for: GOG's 20250125-1640.
+# The game build the recompiled code is for: Steam's build 17130612 (Jan 25 2025).
 EXPECTED = {
-    "noita.exe": "f0f5ffd1c64558663ac7cffaf689f4899732a56494c3530b806bf3357d094363",
+    "noita.exe": "808d2a0ab51ea0b46e9ad2aeb3327a4b0ce3feae04f32ba26326bf585b5779bd",
     "msvcp120.dll": "87c42ca155473e4e71857d03497c8cbc28fa8ff7f2c8d72e8a1f39b71078f608",
 }
 # The app's native interface (NoitaActivity's natives, SDL's Java glue, the arguments): the app uses a libmain.so built
@@ -190,7 +190,7 @@ def main():
             if not (args.game / name).exists():
                 raise RuntimeError(f"{args.game / name} is missing")
             if sha256(args.game / name) != want:
-                raise RuntimeError(f"{name} isn't GOG's build 20250125-1640")
+                raise RuntimeError(f"{name} isn't Steam's build 17130612")
         PROGRESS.finish()
 
         import build_all  # noqa: E402

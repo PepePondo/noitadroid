@@ -18,13 +18,13 @@ ROOT = Path(__file__).parent.parent
 # thunks (0xF0000000+) or the difftest stack/code/scratch areas (0x08000000-0x10040000). noita.exe
 # keeps its preferred base; the DLLs all prefer 0x10000000 and are rebased via their relocations.
 MODULES = {
-    "noita": ("noita.exe", 0x00400000),        # size 0xee7000
+    "noita": ("noita.exe", 0x00400000),        # size 0xee9000
     "msvcp120": ("msvcp120.dll", 0x18000000),  # size 0x71000
     "msvcr120": ("msvcr120.dll", 0x18100000),  # size 0xee000
     "lua51": ("lua51.dll", 0x18200000),        # size 0x5a000
     "fmod": ("fmod.dll", 0x18300000),          # size 0x1bc000
     "fmodstudio": ("fmodstudio.dll", 0x18500000),  # size 0x114000
-    "Galaxy": ("Galaxy.dll", 0x18700000),      # size 0x9c7000
+    "steam_api": ("steam_api.dll", 0x18700000),
     "SDL2": ("SDL2.dll", 0x19100000),          # size 0xfd000
 }
 

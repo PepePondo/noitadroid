@@ -4,7 +4,7 @@
 
     <!-- SetupActivity: shown only when the game can't start yet -->
     <string name="setup_subtitle">Noita on Android: first start</string>
-    <string name="setup_intro">This app doesn\'t contain Noita: it runs your own copy of the game, the Windows version from GOG (build %1$s), recompiled for Android. On the right is what it still needs. Once everything is there, the app goes straight into the game.</string>
+    <string name="setup_intro">This app doesn\'t contain Noita: it runs your own copy of the game, the Windows version from Steam (build %1$s), recompiled for Android. On the right is what it still needs. Once everything is there, the app goes straight into the game.</string>
     <string name="setup_ready">Everything\'s ready.</string>
     <string name="setup_not_ready">Not ready yet: see the items marked ✕.</string>
     <string name="start">Start Noita</string>
@@ -18,15 +18,15 @@
 
     <string name="files_title">Game files</string>
     <string name="files_waiting">Checked once storage access is granted.</string>
-    <string name="files_missing_all">Copy everything in your Noita folder (the one with noita.exe in it) into %1$s. Over USB, that\'s Internal storage › noitadroid › Noita; the folder is already there. With adb, tools/android/push_game.sh does it.</string>
+    <string name="files_missing_all">Copy everything in your Noita folder (the one with noita.exe in it) into %1$s. Over USB, that\'s Internal storage › noitadroid-steam › Noita; the folder is already there. With adb, tools/android/push_game.sh does it.</string>
     <string name="files_missing_some">%1$s has part of the game, but not: %2$s. Copy the whole Noita folder (the one with noita.exe in it).</string>
     <string name="files_incomplete">data/data.wak is %1$s, but should be %2$s: the copy isn\'t complete (or is still going).</string>
     <string name="files_ok">Found in %1$s.</string>
 
     <string name="version_title">Game version</string>
     <string name="version_waiting">Checked once the game files are there.</string>
-    <string name="version_wrong">%1$s isn\'t from the build this app was made for: Noita for Windows from GOG, build %2$s (Jan 25 2025). The Steam version and other builds don\'t work.</string>
-    <string name="version_ok">GOG build %1$s, the one this app was made for.</string>
+    <string name="version_wrong">%1$s isn\'t from the build this app was made for: Noita for Windows from Steam, build %2$s (Jan 25 2025). GOG\'s version and other builds don\'t work.</string>
+    <string name="version_ok">Steam build %1$s, the one this app was made for.</string>
 
     <string name="sound_title">Sound (FMOD)</string>
     <string name="sound_ok">FMOD %1$s is in this app.</string>
@@ -124,7 +124,7 @@
     <string name="setup_building">Building the game\'s code…</string>
     <string name="files_installer">Not there yet, but GOG\'s installer is: %1$s in %2$s. The app can unpack it into %3$s and build the game from it.</string>
     <string name="files_installer_action">Install from it</string>
-    <string name="files_missing_all_or_installer">Put GOG\'s offline installer (setup_noita_20250125-1640_….exe) in Download, or copy everything in your Noita folder (the one with noita.exe in it) into %1$s. If it\'s somewhere else, a memory card say, choose the installer or noita.exe.</string>
+    <string name="files_missing_all_or_installer">Copy everything in your Noita folder (on the PC: Steam, Noita, Manage, Browse local files) into %1$s. If it\'s somewhere else, a memory card say, choose its noita.exe.</string>
     <string name="native_title">Game code</string>
     <string name="native_ok">Built on this device, from your copy of the game.</string>
     <string name="native_waiting">Built on this device once the game files are there.</string>
@@ -134,14 +134,14 @@
     <string name="native_action">Build on this device</string>
     <string name="build_confirm_title">Build the game\'s code?</string>
     <string name="build_confirm">The app turns your noita.exe into code for this device. It takes about 16 minutes, and the processor runs at full speed: the device gets hot, so take it out of its case. You can use other apps meanwhile, but don\'t close Noita from the recent apps. If the build stops, the next one goes on where it left off.</string>
-    <string name="build_confirm_installer">The app unpacks GOG\'s installer into Internal storage › noitadroid › Noita (about 3 minutes, 1.7 GB), then turns your noita.exe into code for this device (about 16 minutes). The processor runs at full speed: the device gets hot, so take it out of its case. You can use other apps meanwhile, but don\'t close Noita from the recent apps. If it stops, it goes on where it left off.</string>
+    <string name="build_confirm_installer">The app unpacks GOG\'s installer into Internal storage › noitadroid-steam › Noita (about 3 minutes, 1.7 GB), then turns your noita.exe into code for this device (about 16 minutes). The processor runs at full speed: the device gets hot, so take it out of its case. You can use other apps meanwhile, but don\'t close Noita from the recent apps. If it stops, it goes on where it left off.</string>
     <string name="build_confirm_charger">The charger isn\'t connected, and building uses a lot of battery: better plug it in.</string>
     <string name="build_confirm_go">Build</string>
     <string name="build_cancel">Stop</string>
     <string name="build_cancelled">Stopped. What was finished is kept: the next build goes on from there.</string>
     <string name="build_progress">%1$s · %2$d%% · %3$d:%4$02d</string>
     <string name="build_done">Built in %1$d min %2$d s.</string>
-    <string name="build_failed">The build failed: %1$s. Its log is in Internal storage › noitadroid › build.log.</string>
+    <string name="build_failed">The build failed: %1$s. Its log is in Internal storage › noitadroid-steam › build.log.</string>
     <string name="build_channel">Building the game</string>
     <string name="build_title">Building Noita for this device</string>
     <string name="build_stage_prepare">Preparing</string>
@@ -161,7 +161,7 @@
     <!-- Files the user picks, FMOD's import, the installer afterwards -->
     <string name="choose_file">Choose file…</string>
     <string name="pick_no_picker">This device has no file picker.</string>
-    <string name="pick_unknown">%1$s isn\'t something the app can use: choose GOG\'s installer (setup_noita_….exe), noita.exe in a game folder, or FMOD\'s Android download.</string>
+    <string name="pick_unknown">%1$s isn\'t something the app can use: choose noita.exe in a game folder, or FMOD\'s Android download.</string>
     <string name="pick_no_path">The app can\'t open %1$s from there. Choose it in the storage\'s own folders (Internal storage, or the memory card).</string>
     <string name="files_installer_left">GOG\'s installer is still in %1$s (%2$s); the game doesn\'t need it any more.</string>
     <string name="files_installer_delete">Delete installer</string>
