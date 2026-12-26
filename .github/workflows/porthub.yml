@@ -45,7 +45,7 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           sudo apt-get update -q && sudo apt-get install -qy clang lld cmake ninja-build
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK_VERSION" > /dev/null
+          { yes 2> /dev/null || true; } | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK_VERSION" > /dev/null
           mkdir -p .local-deps && ln -s "$ANDROID_HOME/ndk/$NDK_VERSION" .local-deps/ndk
           python3 tools/android/build_toolchain.py ld sysroot python capstone pefile d8 llvm
           rm -rf .local-deps/toolchain-work
@@ -77,7 +77,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -qy clang lld cmake ninja-build make libsdl2-dev libgles-dev libegl-dev
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK_VERSION" > /dev/null
+          { yes 2> /dev/null || true; } | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK_VERSION" > /dev/null
           ln -s "$ANDROID_HOME/ndk/$NDK_VERSION" .local-deps/ndk
           echo "sdk.dir=$ANDROID_HOME" > android/local.properties
           pipx install uv
